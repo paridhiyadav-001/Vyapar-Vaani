@@ -1,0 +1,1168 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VyaparVaani — जय माँ ट्रेडर्स | इंदौर</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Sticky Top Bar -->
+  <header class="topbar" id="topbar">
+    <div class="topbar-inner">
+      <a href="#sec-hero" class="brand" data-slide-target="sec-hero">
+        <span class="brand-emblem" aria-hidden="true">ॐ</span>
+        <span class="brand-text">
+          <strong id="topShopName">जय माँ ट्रेडर्स</strong>
+          <small id="topTagline">VyaparVaani • इंदौर</small>
+        </span>
+      </a>
+
+      <nav class="slide-nav" aria-label="Section Navigation">
+        <button type="button" class="nav-pill active" data-slide-target="sec-hero" data-i18n="navHome">🎙️ होम / बोलो</button>
+        <button type="button" class="nav-pill" data-slide-target="sec-enquiry" data-i18n="navEnquiry">📝 ऑर्डर/पूछताछ</button>
+        <button type="button" class="nav-pill" data-slide-target="sec-reminders" data-i18n="navReminders">🔔 याद दिलाना</button>
+        <button type="button" class="nav-pill" data-slide-target="sec-customers" data-i18n="navKhata">📒 ग्राहक खाता</button>
+        <button type="button" class="nav-pill" data-slide-target="sec-bill" data-i18n="navBill">🧾 बिल बनाएँ</button>
+        <button type="button" class="nav-pill owner-nav-pill" data-slide-target="sec-orders" data-owner-only="true">
+          <span class="lock-icon" id="ordersLockBadge">🔒</span>
+          <span data-i18n="navOrders">ऑर्डर</span>
+        </button>
+        <button type="button" class="nav-pill owner-nav-pill" data-slide-target="sec-hisab" data-owner-only="true">
+          <span class="lock-icon" id="hisabLockBadge">🔒</span>
+          <span data-i18n="navHisab">हिसाब</span>
+        </button>
+        <button type="button" class="nav-pill" data-slide-target="sec-depot" data-i18n="navDepot">🧱 डिपो व FAQ</button>
+      </nav>
+
+      <div class="topbar-controls">
+        <label class="sr-only" for="langSelect">Language</label>
+        <select id="langSelect" class="lang-select" aria-label="Select Language">
+          <option value="hi-IN">🇮🇳 हिंदी (Hindi)</option>
+          <option value="mr-IN">🇮🇳 मराठी (Marathi)</option>
+          <option value="te-IN">🇮🇳 తెలుగు (Telugu)</option>
+          <option value="ta-IN">🇮🇳 தமிழ் (Tamil)</option>
+          <option value="gu-IN">🇮🇳 ગુજરાતી (Gujarati)</option>
+          <option value="en-IN">🇮🇳 English (India)</option>
+        </select>
+
+        <button type="button" id="roleToggleBtn" class="role-badge customer" title="Switch Role">
+          <span id="roleIcon">🙏</span>
+          <span id="roleLabel">प्रिय ग्राहक</span>
+        </button>
+
+        <button type="button" id="openSettingsBtn" class="icon-btn settings-btn" aria-label="Settings" title="Settings">
+          ⚙
+        </button>
+      </div>
+    </div>
+
+    <!-- Compact Permission & Status Ribbon -->
+    <div class="status-ribbon" id="statusRibbon">
+      <div class="status-ribbon-inner">
+        <span id="permRibbonText" class="perm-status-text">🎤 माइक व 🔊 आवाज़ की अनुमति जाँचें — बोलकर पूरा ऐप चलाएँ</span>
+        <div class="status-ribbon-actions">
+          <button type="button" id="ribbonRequestPermBtn" class="btn-xs btn-copper" data-i18n="btnGrantVoice">🎤 माइक / 🔊 आवाज़ चालू करें</button>
+          <button type="button" id="ribbonListenBtn" class="btn-xs btn-outline-light">🔊 <span data-i18n="btnListen">सुनें</span></button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Sliding Page Shell -->
+  <main class="page-flow" id="pageFlow">
+    <!-- 1. DARK HERO BANNER + LARGE CENTRAL VOICE NAVIGATOR MIC -->
+    <section id="sec-hero" class="slide-section hero-section">
+      <div class="hero-backdrop" aria-hidden="true"></div>
+      <div class="hero-overlay" aria-hidden="true"></div>
+      <div class="container hero-content">
+        <div class="hero-top-meta">
+          <span class="hero-chip" id="heroWelcomeChip">🙏 नमस्ते प्रिय ग्राहक • जय माँ ट्रेडर्स, इंदौर</span>
+          <span class="hero-chip subtle" id="heroAddressChip">📍 C-30, Satellite Junction main road, पानी की टंकी के पास, MR-12, Indore</span>
+        </div>
+
+        <h1 class="hero-title" id="heroTitle">बोलकर चलाएँ अपना पूरा व्यापार — बिना टाइप किए</h1>
+        <p class="hero-subtitle" id="heroSubtitle">
+          ईंट, रेत, गिट्टी, सीमेंट और सरिया का ऑर्डर, ग्राहक खाता, पक्का बिल और सेठ जी का हिसाब — सब सिर्फ़ आपकी आवाज़ से।
+        </p>
+
+        <!-- Very Large Central Voice Navigator Mic -->
+        <div class="voice-navigator-stage">
+          <button type="button" id="mainVoiceMicBtn" class="mega-mic-btn" aria-label="Main Voice Navigator Mic">
+            <span class="mega-mic-ring ring-1" aria-hidden="true"></span>
+            <span class="mega-mic-ring ring-2" aria-hidden="true"></span>
+            <span class="mega-mic-glyph" aria-hidden="true">🎤</span>
+            <span class="mega-mic-text" id="mainMicLabel">बोलें (माइक दबाएँ)</span>
+          </button>
+          <p class="mic-live-status" id="mainMicStatus" aria-live="polite">
+            दबाएँ और अपनी भाषा में बोलें — जैसे: "बिल बनाओ", "ग्राहक खाता दिखाओ", "कल के ऑर्डर सुनाओ"
+          </p>
+        </div>
+
+        <!-- Spoken Reply + Transcript + Fallback Voice-Enabled Command Box -->
+        <div class="hero-voice-panels">
+          <div class="voice-reply-card">
+            <div class="card-head-row">
+              <span class="badge-copper" id="replyBadge">व्यापारवाणी जवाब</span>
+              <button type="button" id="heroListenReplyBtn" class="btn-listen" data-listen-target="heroReplyText">
+                🔊 <span data-i18n="btnListen">सुनें</span>
+              </button>
+            </div>
+            <p id="heroReplyText" class="voice-reply-text">
+              नमस्ते! जय माँ ट्रेडर्स में आपका स्वागत है। आप माइक दबाकर ऑर्डर लिखवा सकते हैं, बिल बना सकते हैं या खाता देख सकते हैं।
+            </p>
+          </div>
+
+          <div class="voice-command-card">
+            <div class="card-head-row">
+              <span class="badge-slate" data-i18n="lblSpeakOrType">बोलें या लिखें (कोई तय फॉर्मेट ज़रूरी नहीं)</span>
+              <button type="button" class="btn-listen-sm" data-listen-target="heroCommandInput">🔊</button>
+            </div>
+            <div class="input-with-mic">
+              <input
+                type="text"
+                id="heroCommandInput"
+                class="text-input dark-input"
+                placeholder="जैसे: कल सुबह विजयनगर साइट पर 2000 ईंट भेजना है / सेठ जी बोल रहा हूँ, हिसाब पर ले चलो..."
+              />
+              <button type="button" class="mic-btn" data-mic-for="heroCommandInput" title="बोलकर लिखें" aria-label="Dictate command">🎤</button>
+              <button type="button" id="runHeroCommandBtn" class="btn-primary" data-i18n="btnGo">चलाएँ</button>
+            </div>
+            <div class="quick-voice-chips" id="quickVoiceChips"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. TRUST STRIP -->
+    <section class="trust-strip" aria-label="Trusted Buyers">
+      <div class="container trust-strip-inner">
+        <span class="trust-label" data-i18n="trustTitle">इंदौर के भरोसेमंद साथी:</span>
+        <div class="trust-badges" id="trustBadges">
+          <span class="trust-pill">👷 कॉन्ट्रैक्टर्स</span>
+          <span class="trust-pill">🏗️ ठेकेदार</span>
+          <span class="trust-pill">🏢 बिल्डर्स</span>
+          <span class="trust-pill">📐 साइट इंजीनियर्स</span>
+          <span class="trust-pill">🚛 RMC प्लांट्स</span>
+          <span class="trust-pill">🏛️ सरकारी कार्य</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. FEATURE CARDS (SMOOTH SLIDE TRIGGERS) -->
+    <section id="sec-features" class="slide-section light-section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker" data-i18n="featKicker">स्मार्ट व्यापार सुविधाएँ</span>
+            <h2 class="section-title" data-i18n="featTitle">हर काम सरल — ग्राहक से लेकर सेठ जी तक</h2>
+          </div>
+          <button type="button" class="btn-listen" data-listen-text-key="featListenSummary">🔊 <span data-i18n="btnListen">सुनें</span></button>
+        </div>
+
+        <div class="features-grid">
+          <button type="button" class="feature-card" data-slide-target="sec-enquiry">
+            <span class="feat-icon">🧱</span>
+            <h3 data-i18n="feat1Title">थोक सप्लाई (Bulk Supply)</h3>
+            <p data-i18n="feat1Desc">ईंट, रेत, गिट्टी, सीमेंट व सरिया — बोलकर तुरंत ऑर्डर या भाव पूछें।</p>
+          </button>
+          <button type="button" class="feature-card" data-slide-target="sec-customers">
+            <span class="feat-icon">🏗️</span>
+            <h3 data-i18n="feat2Title">मल्टी-साइट खाता</h3>
+            <p data-i18n="feat2Desc">एक ठेकेदार की हर साइट का अलग और साफ़ हिसाब — कभी मिक्स नहीं।</p>
+          </button>
+          <button type="button" class="feature-card" data-slide-target="sec-bill">
+            <span class="feat-icon">🧾</span>
+            <h3 data-i18n="feat3Title">प्रिंटेड पक्का बिल</h3>
+            <p data-i18n="feat3Desc">बोलें और सेकंडों में "|| श्री गणेशाय नमः ||" वाला प्रिंट-रेडी बिल पाएँ।</p>
+          </button>
+          <button type="button" class="feature-card" data-slide-target="sec-customers">
+            <span class="feat-icon">💳</span>
+            <h3 data-i18n="feat4Title">कैश / फ़ोनपे / बाकी</h3>
+            <p data-i18n="feat4Desc">भाड़ा, नकद, फ़ोनपे और शेष राशि का पूरा पारदर्शी रिकॉर्ड।</p>
+          </button>
+          <button type="button" class="feature-card" data-slide-target="sec-reminders">
+            <span class="feat-icon">🔔</span>
+            <h3 data-i18n="feat5Title">ऑर्डर अपडेट्स व रिमाइंडर</h3>
+            <p data-i18n="feat5Desc">कल की डिलीवरी और अधूरे ऑर्डर अपने आप अगले दिन के लिए याद रहें।</p>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. VOICE-FIRST ORDER & ENQUIRY SECTION -->
+    <section id="sec-enquiry" class="slide-section cream-section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker" data-i18n="enqKicker">बोलकर ऑर्डर या भाव पूछें</span>
+            <h2 class="section-title" data-i18n="enqTitle">आवाज़ से ऑर्डर और पूछताछ</h2>
+          </div>
+          <button type="button" class="btn-listen" data-listen-target="enqResultBox">🔊 <span data-i18n="btnListen">सुनें</span></button>
+        </div>
+
+        <div class="two-col-grid">
+          <div class="panel-card">
+            <h3 class="panel-title" data-i18n="enqVoiceCardTitle">🎙️ सीधे बोलें — किसी तय वाक्य की ज़रूरत नहीं</h3>
+            <p class="panel-help" data-i18n="enqVoiceHelp">उदाहरण: "मैं सुरेश बोल रहा हूँ, राऊ साइट पर कल सुबह 3000 ईंट और 1 डंपर गिट्टी चाहिए, फ़ोनपे करूँगा"</p>
+            <div class="input-with-mic textarea-wrap">
+              <textarea id="enquiryVoiceBox" rows="3" class="text-input" placeholder="यहाँ बोलें या टाइप करें..."></textarea>
+              <button type="button" class="mic-btn" data-mic-for="enquiryVoiceBox" aria-label="Speak enquiry">🎤</button>
+            </div>
+            <div class="btn-row">
+              <button type="button" id="parseEnquiryBtn" class="btn-primary" data-i18n="btnCaptureOrder">समझें और सेव करें</button>
+              <button type="button" class="btn-listen" data-listen-target="enquiryVoiceBox">🔊 <span data-i18n="btnListen">सुनें</span></button>
+            </div>
+            <div id="enqResultBox" class="parsed-feedback" aria-live="polite">
+              यहाँ आपकी बोली गई जानकारी अपने आप भर जाएगी — बाद में भी बदल सकते हैं।
+            </div>
+          </div>
+
+          <form id="enquiryForm" class="panel-card">
+            <h3 class="panel-title" data-i18n="enqFormTitle">✍️ ऑर्डर / पूछताछ विवरण (एडिट या बोलें)</h3>
+            <div class="form-grid-2">
+              <div class="field-group">
+                <label for="enqName" data-i18n="lblCustomerName">ग्राहक / ठेकेदार का नाम</label>
+                <div class="input-with-mic">
+                  <input type="text" id="enqName" class="text-input" placeholder="जैसे: रमेश ठेकेदार" />
+                  <button type="button" class="mic-btn" data-mic-for="enqName" aria-label="Dictate name">🎤</button>
+                </div>
+              </div>
+              <div class="field-group">
+                <label for="enqPhone" data-i18n="lblPhone">मोबाइल नंबर</label>
+                <div class="input-with-mic">
+                  <input type="text" id="enqPhone" class="text-input" placeholder="10 अंकों का नंबर" />
+                  <button type="button" class="mic-btn" data-mic-for="enqPhone" aria-label="Dictate phone">🎤</button>
+                </div>
+              </div>
+            </div>
+            <div class="field-group">
+              <label for="enqSite" data-i18n="lblSiteLocation">साइट / पता</label>
+              <div class="input-with-mic">
+                <input type="text" id="enqSite" class="text-input" placeholder="जैसे: विजयनगर साइट, इंदौर" />
+                <button type="button" class="mic-btn" data-mic-for="enqSite" aria-label="Dictate site">🎤</button>
+              </div>
+            </div>
+            <div class="field-group">
+              <label for="enqItems" data-i18n="lblMaalQty">माल और मात्रा</label>
+              <div class="input-with-mic">
+                <input type="text" id="enqItems" class="text-input" placeholder="जैसे: 2000 ईंट, 1 ट्रॉली रेत" />
+                <button type="button" class="mic-btn" data-mic-for="enqItems" aria-label="Dictate material">🎤</button>
+              </div>
+            </div>
+            <div class="field-group">
+              <label for="enqNote" data-i18n="lblSchedulePay">कब चाहिए व भुगतान नोट</label>
+              <div class="input-with-mic">
+                <input type="text" id="enqNote" class="text-input" placeholder="कल सुबह / कैश / फ़ोनपे" />
+                <button type="button" class="mic-btn" data-mic-for="enqNote" aria-label="Dictate note">🎤</button>
+              </div>
+            </div>
+            <div class="btn-row">
+              <button type="submit" class="btn-primary" data-i18n="btnSaveEnquiry">ऑर्डर दर्ज करें</button>
+              <button type="button" id="enqToBillBtn" class="btn-secondary" data-i18n="btnMakeBillFromThis">🧾 इसका बिल बनाएँ</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. REMINDERS (कल के ऑर्डर & बाकी ऑर्डर) -->
+    <section id="sec-reminders" class="slide-section light-section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker" data-i18n="remKicker">ज़रूरी याद दिलाना</span>
+            <h2 class="section-title" data-i18n="remTitle">कल के ऑर्डर और बाकी (अधूरे) ऑर्डर</h2>
+          </div>
+          <button type="button" id="listenAllRemindersBtn" class="btn-listen">🔊 <span data-i18n="btnListenAllRem">सभी रिमाइंडर सुनें</span></button>
+        </div>
+
+        <!-- Add Quick Reminder -->
+        <form id="quickReminderForm" class="panel-card compact-form">
+          <div class="form-grid-4">
+            <div class="field-group">
+              <label for="remTitleInput" data-i18n="lblRemItem">याद / ऑर्डर विवरण</label>
+              <div class="input-with-mic">
+                <input type="text" id="remTitleInput" class="text-input" placeholder="जैसे: 100 बोरी सीमेंट भेजना है" />
+                <button type="button" class="mic-btn" data-mic-for="remTitleInput" aria-label="Dictate reminder">🎤</button>
+              </div>
+            </div>
+            <div class="field-group">
+              <label for="remPartyInput" data-i18n="lblPartySite">पार्टी व साइट</label>
+              <div class="input-with-mic">
+                <input type="text" id="remPartyInput" class="text-input" placeholder="जैसे: शर्मा जी - MR-12" />
+                <button type="button" class="mic-btn" data-mic-for="remPartyInput" aria-label="Dictate party">🎤</button>
+              </div>
+            </div>
+            <div class="field-group">
+              <label for="remTypeSelect" data-i18n="lblRemCategory">श्रेणी</label>
+              <select id="remTypeSelect" class="text-input">
+                <option value="tomorrow">कल के ऑर्डर (Tomorrow)</option>
+                <option value="pending">बाकी ऑर्डर (Carry Forward)</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label for="remNoteInput" data-i18n="lblExtraNote">अतिरिक्त जानकारी</label>
+              <div class="input-with-mic">
+                <input type="text" id="remNoteInput" class="text-input" placeholder="सुबह 8 बजे / भाड़ा 600" />
+                <button type="button" class="mic-btn" data-mic-for="remNoteInput" aria-label="Dictate reminder note">🎤</button>
+              </div>
+            </div>
+          </div>
+          <div class="btn-row">
+            <button type="submit" class="btn-primary" data-i18n="btnAddReminder">+ रिमाइंडर जोड़ें</button>
+          </div>
+        </form>
+
+        <div class="two-col-grid">
+          <div class="panel-card">
+            <div class="card-head-row">
+              <h3 class="panel-title">📅 <span data-i18n="lblTomorrowOrders">कल के ऑर्डर</span></h3>
+              <button type="button" id="listenTomorrowBtn" class="btn-listen-sm">🔊</button>
+            </div>
+            <div id="tomorrowRemindersList" class="cards-stack"></div>
+          </div>
+
+          <div class="panel-card">
+            <div class="card-head-row">
+              <h3 class="panel-title">⏳ <span data-i18n="lblPendingOrders">बाकी ऑर्डर (कल के लिए आगे बढ़े)</span></h3>
+              <button type="button" id="listenPendingBtn" class="btn-listen-sm">🔊</button>
+            </div>
+            <div id="pendingRemindersList" class="cards-stack"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. CUSTOMER SECTION (ग्राहक खाता — MULTI-SITE KHATA) -->
+    <section id="sec-customers" class="slide-section cream-section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker" data-i18n="khataKicker">ग्राहक खाता व मल्टी-साइट ब्यौरा</span>
+            <h2 class="section-title" data-i18n="khataTitle">ग्राहक खाता (हर साइट का अलग हिसाब)</h2>
+          </div>
+          <div class="btn-row">
+            <button type="button" id="listenKhataSummaryBtn" class="btn-listen">🔊 <span data-i18n="btnListenKhata">खाता सुनें</span></button>
+          </div>
+        </div>
+
+        <!-- Search + Voice Quick Entry -->
+        <div class="two-col-grid">
+          <div class="panel-card">
+            <label for="customerSearchInput" class="field-label" data-i18n="lblSearchCustomer">ग्राहक, स्थान या साइट खोजें</label>
+            <div class="input-with-mic">
+              <input type="text" id="customerSearchInput" class="text-input" placeholder="नाम या साइट बोलें या लिखें (जैसे: रमेश, विजयनगर)..." />
+              <button type="button" class="mic-btn" data-mic-for="customerSearchInput" aria-label="Search customer by voice">🎤</button>
+              <button type="button" id="clearCustSearchBtn" class="btn-secondary">✕</button>
+            </div>
+            <div class="khata-summary-strip" id="khataSummaryStrip"></div>
+          </div>
+
+          <div class="panel-card">
+            <div class="card-head-row">
+              <label for="khataVoiceBox" class="field-label" data-i18n="lblVoiceKhataAdd">🎙️ बोलकर खाता एंट्री जोड़ें</label>
+              <button type="button" class="btn-listen-sm" data-listen-target="khataVoiceBox">🔊</button>
+            </div>
+            <div class="input-with-mic">
+              <input type="text" id="khataVoiceBox" class="text-input" placeholder="जैसे: रमेश ठेकेदार विजयनगर साइट 2000 ईंट 14000 भाड़ा 600 कैश 5000 फ़ोनपे 4000" />
+              <button type="button" class="mic-btn" data-mic-for="khataVoiceBox" aria-label="Dictate khata entry">🎤</button>
+              <button type="button" id="parseKhataVoiceBtn" class="btn-primary" data-i18n="btnSaveVoice">सेव करें</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Add Individual Maal Item / Payment to Customer Site -->
+        <form id="customerEntryForm" class="panel-card">
+          <div class="card-head-row">
+            <h3 class="panel-title" data-i18n="lblAddCustomerItem">➕ ग्राहक व साइट में नया माल / भुगतान जोड़ें</h3>
+            <span class="hint-pill" data-i18n="hintMultiSite">एक ठेकेदार की अलग-अलग साइट अपने आप अलग खंड में दिखेंगी</span>
+          </div>
+          <div class="form-grid-4">
+            <div class="field-group">
+              <label for="custNameInput" data-i18n="lblCustName">ग्राहक / ठेकेदार नाम *</label>
+              <div class="input-with-mic">
+                <input type="text" id="custNameInput" class="text-input" required placeholder="जैसे: रमेश ठेकेदार" />
+                <button type="button" class="mic-btn" data-mic-for="custNameInput" aria-label="Dictate customer name">🎤</button>
+              </div>
+            </div>
+            <div class="field-group">
+              <label for="custLocationInput" data-i18n="lblLocation">स्थान (शहर / इलाका)</label>
+              <div class="input-with-mic">
+                <input type="text" id="custLocationInput" class="text-input" placeholder="जैसे: इंदौर / MR-12" />
+                <button type="button" class="mic-btn" data-mic-for="custLocationInput" aria-label="Dictate location">🎤</button>
+              </div>
+            </div>
+            <div class="field-group">
+              <label for="custSiteInput" data-i18n="lblSite">साइट *</label>
+              <div class="input-with-mic">
+                <input type="text" id="custSiteInput" class="text-input" required placeholder="जैसे: विजयनगर साइट" />
+                <button type="button" class="mic-btn" data-mic-for="custSiteInput" aria-label="Dictate site">🎤</button>
+              </div>
+            </div>
+            <div class="field-group">
+              <label for="custMaalDescInput" data-i18n="lblMaalItem">माल का विवरण (एक-एक करके) *</label>
+              <div class="input-with-mic">
+                <input type="text" id="custMaalDescInput" class="text-input" required placeholder="जैसे: 2000 ईंट / 1 ट्रॉली रेत 3 रिप" />
+                <button type="button" class="mic-btn" data-mic-for="custMaalDescInput" aria-label="Dictate maal item">🎤</button>
+              </div>
+            </div>
+            <div class="field-group">
+              <label for="custMaalAmountInput" data-i18n="lblItemAmount">माल राशि (₹) *</label>
+              <div class="input-with-mic">
+                <input type="number" id="custMaalAmountInput" class="text-input" min="0" step="1" required placeholder="14000" />
+                <button type="button" class="mic-btn" data-mic-for="custMaalAmountInput" aria-label="Dictate amount">🎤</button>
+              </div>
+            </div>
+            <div class="field-group">
+              <label for="custBhadaInput" data-i18n="lblBhada">भाड़ा (₹)</label>
+              <div class="input-with-mic">
+                <input type="number" id="custBhadaInput" class="text-input" min="0" step="1" placeholder="600" />
+                <button type="button" class="mic-btn" data-mic-for="custBhadaInput" aria-label="Dictate bhada">🎤</button>
+              </div>
+            </div>
+            <div class="field-group">
+              <label for="custCashInput" data-i18n="lblCashPaid">कैश जमा (₹)</label>
+              <div class="input-with-mic">
+                <input type="number" id="custCashInput" class="text-input" min="0" step="1" placeholder="0" />
+                <button type="button" class="mic-btn" data-mic-for="custCashInput" aria-label="Dictate cash">🎤</button>
+              </div>
+            </div>
+            <div class="field-group">
+              <label for="custPhonePeInput" data-i18n="lblPhonePePaid">फ़ोनपे जमा (₹)</label>
+              <div class="input-with-mic">
+                <input type="number" id="custPhonePeInput" class="text-input" min="0" step="1" placeholder="0" />
+                <button type="button" class="mic-btn" data-mic-for="custPhonePeInput" aria-label="Dictate phonepe">🎤</button>
+              </div>
+            </div>
+          </div>
+          <div class="btn-row">
+            <button type="submit" class="btn-primary" data-i18n="btnAddToKhata">खाते में जोड़ें</button>
+          </div>
+        </form>
+
+        <!-- Customer Multi-Site Cards Container -->
+        <div id="customersListContainer" class="customers-stack"></div>
+      </div>
+    </section>
+
+    <!-- 7. VOICE BILL GENERATOR (बिल बनाएँ) -->
+    <section id="sec-bill" class="slide-section light-section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker" data-i18n="billKicker">बोलें और पक्का बिल तैयार</span>
+            <h2 class="section-title" data-i18n="billTitle">वॉइस बिल जनरेटर (बिल बनाएँ)</h2>
+          </div>
+          <button type="button" id="openBillPreviewBtn" class="btn-primary">🧾 <span data-i18n="btnOpenBillModal">बिल देखें व प्रिंट करें</span></button>
+        </div>
+
+        <div class="two-col-grid">
+          <div class="panel-card">
+            <h3 class="panel-title">🎙️ <span data-i18n="lblVoiceBillSpeak">एक साथ बोलकर बिल भरें</span></h3>
+            <p class="panel-help" data-i18n="billVoiceExample">
+              बोलें: "अमित बिल्डर्स, स्थान पीपल्याहाना, साइट ग्रीन पार्क, 2000 ईंट दर 7 रुपये, 1 ट्रॉली रेत 4500, भाड़ा 700, छूट 200, कैश 10000, फ़ोनपे 5000"
+            </p>
+            <div class="input-with-mic textarea-wrap">
+              <textarea id="billVoiceInput" rows="3" class="text-input" placeholder="ग्राहक का नाम, साइट, माल, दर, भाड़ा और कैश/फ़ोनपे बोलें..."></textarea>
+              <button type="button" class="mic-btn" data-mic-for="billVoiceInput" aria-label="Dictate bill">🎤</button>
+            </div>
+            <div class="btn-row">
+              <button type="button" id="parseBillVoiceBtn" class="btn-primary" data-i18n="btnBuildBillFromVoice">बोलकर बिल बनाएँ</button>
+              <button type="button" class="btn-listen" data-listen-target="billVoiceInput">🔊 <span data-i18n="btnListen">सुनें</span></button>
+            </div>
+
+            <hr class="divider" />
+
+            <h4 class="sub-heading" data-i18n="lblAddBillRow">आइटम जोड़ें (क्र., विवरण, मात्रा, दर)</h4>
+            <div class="form-grid-3">
+              <div class="field-group">
+                <label for="billItemDesc" data-i18n="lblBillDesc">विवरण</label>
+                <div class="input-with-mic">
+                  <input type="text" id="billItemDesc" class="text-input" placeholder="ईंट / रेत / गिट्टी / सीमेंट" />
+                  <button type="button" class="mic-btn" data-mic-for="billItemDesc" aria-label="Dictate item description">🎤</button>
+                </div>
+              </div>
+              <div class="field-group">
+                <label for="billItemQty" data-i18n="lblBillQty">मात्रा</label>
+                <div class="input-with-mic">
+                  <input type="number" id="billItemQty" class="text-input" min="1" step="0.5" placeholder="2000" />
+                  <button type="button" class="mic-btn" data-mic-for="billItemQty" aria-label="Dictate qty">🎤</button>
+                </div>
+              </div>
+              <div class="field-group">
+                <label for="billItemRate" data-i18n="lblBillRate">दर (₹)</label>
+                <div class="input-with-mic">
+                  <input type="number" id="billItemRate" class="text-input" min="0" step="0.5" placeholder="7" />
+                  <button type="button" class="mic-btn" data-mic-for="billItemRate" aria-label="Dictate rate">🎤</button>
+                </div>
+              </div>
+            </div>
+            <div class="btn-row">
+              <button type="button" id="addBillItemBtn" class="btn-secondary" data-i18n="btnAddBillRow">+ बिल में आइटम जोड़ें</button>
+              <button type="button" id="clearBillDraftBtn" class="btn-outline" data-i18n="btnResetBill">नया बिल</button>
+            </div>
+          </div>
+
+          <div class="panel-card">
+            <h3 class="panel-title">📋 <span data-i18n="lblBillDetails">बिल विवरण व लाइव जोड़</span></h3>
+            <div class="form-grid-3">
+              <div class="field-group">
+                <label for="billCustName" data-i18n="lblCustName">ग्राहक नाम</label>
+                <div class="input-with-mic">
+                  <input type="text" id="billCustName" class="text-input" placeholder="ग्राहक का नाम" />
+                  <button type="button" class="mic-btn" data-mic-for="billCustName" aria-label="Dictate bill customer">🎤</button>
+                </div>
+              </div>
+              <div class="field-group">
+                <label for="billLocation" data-i18n="lblLocation">स्थान</label>
+                <div class="input-with-mic">
+                  <input type="text" id="billLocation" class="text-input" placeholder="इंदौर" />
+                  <button type="button" class="mic-btn" data-mic-for="billLocation" aria-label="Dictate bill location">🎤</button>
+                </div>
+              </div>
+              <div class="field-group">
+                <label for="billSite" data-i18n="lblSite">साइट</label>
+                <div class="input-with-mic">
+                  <input type="text" id="billSite" class="text-input" placeholder="साइट का नाम" />
+                  <button type="button" class="mic-btn" data-mic-for="billSite" aria-label="Dictate bill site">🎤</button>
+                </div>
+              </div>
+              <div class="field-group">
+                <label for="billBhada" data-i18n="lblBhada">भाड़ा (₹)</label>
+                <div class="input-with-mic">
+                  <input type="number" id="billBhada" class="text-input" min="0" value="0" />
+                  <button type="button" class="mic-btn" data-mic-for="billBhada" aria-label="Dictate bill bhada">🎤</button>
+                </div>
+              </div>
+              <div class="field-group">
+                <label for="billDiscount" data-i18n="lblDiscount">छूट (₹)</label>
+                <div class="input-with-mic">
+                  <input type="number" id="billDiscount" class="text-input" min="0" value="0" />
+                  <button type="button" class="mic-btn" data-mic-for="billDiscount" aria-label="Dictate discount">🎤</button>
+                </div>
+              </div>
+              <div class="field-group">
+                <label for="billCash" data-i18n="lblCashPaid">कैश (₹)</label>
+                <div class="input-with-mic">
+                  <input type="number" id="billCash" class="text-input" min="0" value="0" />
+                  <button type="button" class="mic-btn" data-mic-for="billCash" aria-label="Dictate bill cash">🎤</button>
+                </div>
+              </div>
+              <div class="field-group">
+                <label for="billPhonePe" data-i18n="lblPhonePePaid">फ़ोनपे (₹)</label>
+                <div class="input-with-mic">
+                  <input type="number" id="billPhonePe" class="text-input" min="0" value="0" />
+                  <button type="button" class="mic-btn" data-mic-for="billPhonePe" aria-label="Dictate bill phonepe">🎤</button>
+                </div>
+              </div>
+            </div>
+
+            <div id="billDraftTableWrap" class="mini-table-wrap"></div>
+
+            <div class="btn-row">
+              <button type="button" id="generateBillBtn" class="btn-primary">🧾 <span data-i18n="btnGenerateBill">बिल बनाएँ</span></button>
+              <button type="button" id="listenBillDraftBtn" class="btn-listen">🔊 <span data-i18n="btnListenBill">बिल सुनें</span></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. OWNER-LOCKED SECTION: ORDERS (ऑर्डर — PIN 1234) -->
+    <section id="sec-orders" class="slide-section cream-section owner-section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker" data-i18n="ordersKicker">सेठ जी लॉकर • PIN 1234</span>
+            <h2 class="section-title" data-i18n="ordersTitle">ऑर्डर प्रबंधन (सप्लायर व दुकान से माल)</h2>
+          </div>
+          <button type="button" id="listenOrdersBtn" class="btn-listen owner-unlocked-only">🔊 <span data-i18n="btnListenOrders">ऑर्डर सुनें</span></button>
+        </div>
+
+        <!-- Lock Screen when role === customer -->
+        <div class="owner-lock-gate" id="ordersLockGate">
+          <div class="lock-card">
+            <span class="lock-big-icon">🔒</span>
+            <h3 data-i18n="lockHeading">यह अनुभाग केवल सेठ जी के लिए है</h3>
+            <p data-i18n="lockDesc">प्रिय ग्राहक केवल अपना खाता, पूछताछ और बिल देख सकते हैं। अंदरूनी ऑर्डर देखने के लिए सेठ जी पिन (1234) दर्ज करें।</p>
+            <button type="button" class="btn-primary open-pin-trigger" data-target-section="sec-orders" data-i18n="btnUnlockSethji">🔑 सेठ जी पिन से खोलें</button>
+          </div>
+        </div>
+
+        <!-- Unlocked Owner Content -->
+        <div class="owner-unlocked-content hidden" id="ordersUnlockedContent">
+          <div class="tabs-bar">
+            <button type="button" class="tab-btn active" data-order-tab="supplier" data-i18n="tabSupplierOrder">🚛 सप्लायर को ऑर्डर किया</button>
+            <button type="button" class="tab-btn" data-order-tab="dispatch" data-i18n="tabShopDispatch">🧱 दुकान से माल डाला</button>
+          </div>
+
+          <!-- Tab 1: सप्लायर को ऑर्डर किया -->
+          <div id="orderTabSupplier" class="order-tab-panel">
+            <div class="panel-card">
+              <div class="card-head-row">
+                <h3 class="panel-title">🎙️ <span data-i18n="supVoiceTitle">बोलकर सप्लायर ऑर्डर भरें</span></h3>
+                <button type="button" class="btn-listen-sm" data-listen-target="supVoiceBox">🔊</button>
+              </div>
+              <div class="input-with-mic">
+                <input type="text" id="supVoiceBox" class="text-input" placeholder="जैसे: महाकाल सप्लायर्स से 2 गाड़ी रेत 12 चक्का MP09AB1234 ड्राइवर राजू 9826011223 रमेश साइट के लिए 18000 फ़ोनपे दिया 4000 बाकी" />
+                <button type="button" class="mic-btn" data-mic-for="supVoiceBox" aria-label="Dictate supplier order">🎤</button>
+                <button type="button" id="parseSupVoiceBtn" class="btn-secondary" data-i18n="btnAutoFill">फॉर्म भरें</button>
+              </div>
+            </div>
+
+            <form id="supplierOrderForm" class="panel-card">
+              <div class="form-grid-4">
+                <div class="field-group">
+                  <label for="supName" data-i18n="lblSupName">सप्लायर का नाम *</label>
+                  <div class="input-with-mic">
+                    <input type="text" id="supName" class="text-input" required placeholder="जैसे: नर्मदा सप्लायर्स" />
+                    <button type="button" class="mic-btn" data-mic-for="supName" aria-label="Dictate supplier name">🎤</button>
+                  </div>
+                </div>
+                <div class="field-group">
+                  <label for="supMaal" data-i18n="lblMaalType">माल का प्रकार व मात्रा *</label>
+                  <div class="input-with-mic">
+                    <input type="text" id="supMaal" class="text-input" required placeholder="जैसे: नर्मदा रेत / 20mm गिट्टी" />
+                    <button type="button" class="mic-btn" data-mic-for="supMaal" aria-label="Dictate maal type">🎤</button>
+                  </div>
+                </div>
+                <div class="field-group">
+                  <label for="supGaadi" data-i18n="lblGaadiNoSize">गाड़ी नंबर व साइज</label>
+                  <div class="input-with-mic">
+                    <input type="text" id="supGaadi" class="text-input" placeholder="MP09-HH-4421 (12 चक्का)" />
+                    <button type="button" class="mic-btn" data-mic-for="supGaadi" aria-label="Dictate gaadi">🎤</button>
+                  </div>
+                </div>
+                <div class="field-group">
+                  <label for="supDateTime" data-i18n="lblDateTime">तारीख व समय</label>
+                  <div class="input-with-mic">
+                    <input type="text" id="supDateTime" class="text-input" placeholder="आज शाम 5 बजे / 01-12-2026" />
+                    <button type="button" class="mic-btn" data-mic-for="supDateTime" aria-label="Dictate date time">🎤</button>
+                  </div>
+                </div>
+                <div class="field-group">
+                  <label for="supGaadiCount" data-i18n="lblKitniGaadi">कितनी गाड़ी</label>
+                  <div class="input-with-mic">
+                    <input type="text" id="supGaadiCount" class="text-input" placeholder="1 गाड़ी / 2 डंपर" />
+                    <button type="button" class="mic-btn" data-mic-for="supGaadiCount" aria-label="Dictate gaadi count">🎤</button>
+                  </div>
+                </div>
+                <div class="field-group">
+                  <label for="supForWhom" data-i18n="lblKiskeLiye">किसके लिए मँगाई थी</label>
+                  <div class="input-with-mic">
+                    <input type="text" id="supForWhom" class="text-input" placeholder="दुकान स्टॉक / रमेश साइट" />
+                    <button type="button" class="mic-btn" data-mic-for="supForWhom" aria-label="Dictate for whom">🎤</button>
+                  </div>
+                </div>
+                <div class="field-group">
+                  <label for="supDriverName" data-i18n="lblDriverName">ड्राइवर का नाम</label>
+                  <div class="input-with-mic">
+                    <input type="text" id="supDriverName" class="text-input" placeholder="राजू ड्राइवर" />
+                    <button type="button" class="mic-btn" data-mic-for="supDriverName" aria-label="Dictate driver name">🎤</button>
+                  </div>
+                </div>
+                <div class="field-group">
+                  <label for="supDriverPhone" data-i18n="lblDriverPhone">ड्राइवर का फ़ोन नंबर</label>
+                  <div class="input-with-mic">
+                    <input type="text" id="supDriverPhone" class="text-input" placeholder="98260xxxxx" />
+                    <button type="button" class="mic-btn" data-mic-for="supDriverPhone" aria-label="Dictate driver phone">🎤</button>
+                  </div>
+                </div>
+                <div class="field-group">
+                  <label for="supPaid" data-i18n="lblAmountPaid">कितना दे दिया (₹)</label>
+                  <div class="input-with-mic">
+                    <input type="number" id="supPaid" class="text-input" min="0" value="0" />
+                    <button type="button" class="mic-btn" data-mic-for="supPaid" aria-label="Dictate paid">🎤</button>
+                  </div>
+                </div>
+                <div class="field-group">
+                  <label for="supDue" data-i18n="lblAmountDue">कितना देना है (₹)</label>
+                  <div class="input-with-mic">
+                    <input type="number" id="supDue" class="text-input" min="0" value="0" />
+                    <button type="button" class="mic-btn" data-mic-for="supDue" aria-label="Dictate due">🎤</button>
+                  </div>
+                </div>
+                <div class="field-group">
+                  <label for="supPayMode" data-i18n="lblPayMode">कैश या फ़ोनपे</label>
+                  <select id="supPayMode" class="text-input">
+                    <option value="Cash">कैश (Cash)</option>
+                    <option value="PhonePe">फ़ोनपे (PhonePe)</option>
+                    <option value="Cash + PhonePe">कैश + फ़ोनपे</option>
+                    <option value="Baaki">बाकी (Udhaar)</option>
+                  </select>
+                </div>
+                <div class="field-group">
+                  <label for="supStatus" data-i18n="lblOrderStatus">स्थिति (Status)</label>
+                  <select id="supStatus" class="text-input">
+                    <option value="pending">बाकी / रास्ते में (Reminder में जाएगा)</option>
+                    <option value="completed">पूरा हुआ (Delivered)</option>
+                  </select>
+                </div>
+              </div>
+              <div class="field-group">
+                <label for="supExtra" data-i18n="lblExtraDetails">अतिरिक्त विवरण (Extra Details)</label>
+                <div class="input-with-mic">
+                  <input type="text" id="supExtra" class="text-input" placeholder="रॉयल्टी पर्ची, काँटा वजन आदि..." />
+                  <button type="button" class="mic-btn" data-mic-for="supExtra" aria-label="Dictate extra details">🎤</button>
+                </div>
+              </div>
+              <div class="btn-row">
+                <button type="submit" class="btn-primary" data-i18n="btnSaveSupOrder">सप्लायर ऑर्डर सेव करें</button>
+              </div>
+            </form>
+
+            <div id="supplierOrdersList" class="cards-stack"></div>
+          </div>
+
+          <!-- Tab 2: दुकान से माल डाला -->
+          <div id="orderTabDispatch" class="order-tab-panel hidden">
+            <div class="panel-card">
+              <div class="card-head-row">
+                <h3 class="panel-title">🎙️ <span data-i18n="dispVoiceTitle">बोलकर दुकान से माल की एंट्री भरें</span></h3>
+                <button type="button" class="btn-listen-sm" data-listen-target="dispVoiceBox">🔊</button>
+              </div>
+              <div class="input-with-mic">
+                <input type="text" id="dispVoiceBox" class="text-input" placeholder="जैसे: सुशील ने वर्मा बिल्डर्स स्कीम 78 पर 150 बोरी सीमेंट डाला, भाड़ा 800, कुल 58000, 40000 आ गए" />
+                <button type="button" class="mic-btn" data-mic-for="dispVoiceBox" aria-label="Dictate dispatch">🎤</button>
+                <button type="button" id="parseDispVoiceBtn" class="btn-secondary" data-i18n="btnAutoFill">फॉर्म भरें</button>
+              </div>
+            </div>
+
+            <form id="dispatchOrderForm" class="panel-card">
+              <div class="form-grid-4">
+                <div class="field-group">
+                  <label for="dispDateTime" data-i18n="lblDateTime">तारीख व समय</label>
+                  <div class="input-with-mic">
+                    <input type="text" id="dispDateTime" class="text-input" placeholder="आज दोपहर 2 बजे" />
+                    <button type="button" class="mic-btn" data-mic-for="dispDateTime" aria-label="Dictate dispatch time">🎤</button>
+                  </div>
+                </div>
+                <div class="field-group">
+                  <label for="dispBy" data-i18n="lblKisneDali">किसने डाली (ड्राइवर/स्टाफ) *</label>
+                  <div class="input-with-mic">
+                    <input type="text" id="dispBy" class="text-input" required placeholder="जैसे: सोनू ट्रैक्टर" />
+                    <button type="button" class="mic-btn" data-mic-for="dispBy" aria-label="Dictate kisne dali">🎤</button>
+                  </div>
+                </div>
+                <div class="field-group">
+                  <label for="dispTo" data-i18n="lblKiskeYahan">किसके यहाँ डाली (पार्टी व साइट) *</label>
+                  <div class="input-with-mic">
+                    <input type="text" id="dispTo" class="text-input" required placeholder="जैसे: वर्मा जी - स्कीम 78" />
+                    <button type="button" class="mic-btn" data-mic-for="dispTo" aria-label="Dictate kiske yahan">🎤</button>
+                  </div>
+                </div>
+                <div class="field-group">
+                  <label for="dispMaal" data-i18n="lblKyaMaal">क्या माल था व कितना था *</label>
+                  <div class="input-with-mic">
+                    <input type="text" id="dispMaal" class="text-input" required placeholder="जैसे: 2000 ईंट व 50 बोरी सीमेंट" />
+                    <button type="button" class="mic-btn" data-mic-for="dispMaal" aria-label="Dictate dispatch maal">🎤</button>
+                  </div>
+                </div>
+                <div class="field-group">
+                  <label for="dispBhada" data-i18n="lblBhada">भाड़ा (₹)</label>
+                  <div class="input-with-mic">
+                    <input type="number" id="dispBhada" class="text-input" min="0" value="0" />
+                    <button type="button" class="mic-btn" data-mic-for="dispBhada" aria-label="Dictate dispatch bhada">🎤</button>
+                  </div>
+                </div>
+                <div class="field-group">
+                  <label for="dispTotal" data-i18n="lblTotalHue">कुल अमाउंट कितने हुए (₹) *</label>
+                  <div class="input-with-mic">
+                    <input type="number" id="dispTotal" class="text-input" min="0" required value="0" />
+                    <button type="button" class="mic-btn" data-mic-for="dispTotal" aria-label="Dictate total">🎤</button>
+                  </div>
+                </div>
+                <div class="field-group">
+                  <label for="dispReceived" data-i18n="lblKitneAaGaye">कितने आ गए (₹)</label>
+                  <div class="input-with-mic">
+                    <input type="number" id="dispReceived" class="text-input" min="0" value="0" />
+                    <button type="button" class="mic-btn" data-mic-for="dispReceived" aria-label="Dictate received">🎤</button>
+                  </div>
+                </div>
+                <div class="field-group">
+                  <label for="dispStatus" data-i18n="lblOrderStatus">स्थिति (Status)</label>
+                  <select id="dispStatus" class="text-input">
+                    <option value="pending">बाकी / डिलीवरी अधूरी (Reminder में जाएगा)</option>
+                    <option value="completed">पूरा हुआ (Delivered)</option>
+                  </select>
+                </div>
+              </div>
+              <div class="field-group">
+                <label for="dispExtra" data-i18n="lblExtraDetails">अतिरिक्त विवरण (Extra Details)</label>
+                <div class="input-with-mic">
+                  <input type="text" id="dispExtra" class="text-input" placeholder="गाड़ी नंबर, अनलोडिंग नोट आदि..." />
+                  <button type="button" class="mic-btn" data-mic-for="dispExtra" aria-label="Dictate dispatch extra">🎤</button>
+                </div>
+              </div>
+              <div class="btn-row">
+                <button type="submit" class="btn-primary" data-i18n="btnSaveDispatch">दुकान डिस्पैच सेव करें</button>
+              </div>
+            </form>
+
+            <div id="dispatchOrdersList" class="cards-stack"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. OWNER-LOCKED SECTION: HISAB (हिसाब — PIN 1234) -->
+    <section id="sec-hisab" class="slide-section light-section owner-section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker" data-i18n="hisabKicker">सेठ जी मुनाफ़ा कैलकुलेटर • PIN 1234</span>
+            <h2 class="section-title" data-i18n="hisabTitle">हिसाब व नेट मुनाफ़ा (1 सेकंड में गणना)</h2>
+          </div>
+          <button type="button" id="listenAllHisabBtn" class="btn-listen owner-unlocked-only">🔊 <span data-i18n="btnListenHisabSummary">पूरा हिसाब सुनें</span></button>
+        </div>
+
+        <div class="owner-lock-gate" id="hisabLockGate">
+          <div class="lock-card">
+            <span class="lock-big-icon">🔒</span>
+            <h3 data-i18n="lockHeading">यह अनुभाग केवल सेठ जी के लिए है</h3>
+            <p data-i18n="hisabLockDesc">खरीद भाव और नेट मुनाफ़ा सिर्फ़ सेठ जी देख और सुन सकते हैं। कृपया पिन (1234) दर्ज करें।</p>
+            <button type="button" class="btn-primary open-pin-trigger" data-target-section="sec-hisab" data-i18n="btnUnlockSethji">🔑 सेठ जी पिन से खोलें</button>
+          </div>
+        </div>
+
+        <div class="owner-unlocked-content hidden" id="hisabUnlockedContent">
+          <div class="two-col-grid">
+            <form id="hisabForm" class="panel-card">
+              <h3 class="panel-title">📊 <span data-i18n="lblCalcHisab">नया हिसाब जोड़ें (बोलें या लिखें)</span></h3>
+              <div class="field-group">
+                <label for="hisabVoiceBox" data-i18n="lblHisabVoice">🎙️ बोलकर हिसाब भरें</label>
+                <div class="input-with-mic">
+                  <input type="text" id="hisabVoiceBox" class="text-input" placeholder="जैसे: रमेश ठेकेदार को 38000 दिया, अपने को 33500 मिला, भाड़ा 900" />
+                  <button type="button" class="mic-btn" data-mic-for="hisabVoiceBox" aria-label="Dictate hisab">🎤</button>
+                  <button type="button" id="parseHisabVoiceBtn" class="btn-secondary" data-i18n="btnCalcNow">जोड़ें</button>
+                </div>
+              </div>
+
+              <div class="form-grid-2">
+                <div class="field-group">
+                  <label for="hisabCustomer" data-i18n="lblCustName">ग्राहक का नाम *</label>
+                  <div class="input-with-mic">
+                    <input type="text" id="hisabCustomer" class="text-input" required placeholder="जैसे: रमेश ठेकेदार" />
+                    <button type="button" class="mic-btn" data-mic-for="hisabCustomer" aria-label="Dictate hisab customer">🎤</button>
+                  </div>
+                </div>
+                <div class="field-group">
+                  <label for="hisabSold" data-i18n="lblGrahakKoDiya">ग्राहक को दिया (₹) *</label>
+                  <div class="input-with-mic">
+                    <input type="number" id="hisabSold" class="text-input" min="0" required placeholder="38000" />
+                    <button type="button" class="mic-btn" data-mic-for="hisabSold" aria-label="Dictate sold amount">🎤</button>
+                  </div>
+                </div>
+                <div class="field-group">
+                  <label for="hisabCost" data-i18n="lblApneKoMila">अपने को मिला / खरीद (₹) *</label>
+                  <div class="input-with-mic">
+                    <input type="number" id="hisabCost" class="text-input" min="0" required placeholder="33500" />
+                    <button type="button" class="mic-btn" data-mic-for="hisabCost" aria-label="Dictate cost amount">🎤</button>
+                  </div>
+                </div>
+                <div class="field-group">
+                  <label for="hisabBhada" data-i18n="lblBhada">भाड़ा (₹)</label>
+                  <div class="input-with-mic">
+                    <input type="number" id="hisabBhada" class="text-input" min="0" value="0" />
+                    <button type="button" class="mic-btn" data-mic-for="hisabBhada" aria-label="Dictate hisab bhada">🎤</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="profit-live-box" id="hisabLiveProfitBox">
+                <div>
+                  <span class="profit-label" data-i18n="lblNetProfit">नेट मुनाफ़ा</span>
+                  <strong class="profit-value" id="hisabLiveProfitValue">₹ 0</strong>
+                </div>
+                <button type="button" id="listenLiveProfitBtn" class="btn-listen">🔊 <span data-i18n="btnListenProfit">मुनाफ़ा सुनें</span></button>
+              </div>
+
+              <div class="btn-row">
+                <button type="submit" class="btn-primary" data-i18n="btnSaveHisab">हिसाब सेव करें</button>
+              </div>
+            </form>
+
+            <div class="panel-card">
+              <div class="card-head-row">
+                <h3 class="panel-title">📈 <span data-i18n="lblHisabRecords">दर्ज किए गए हिसाब</span></h3>
+                <span class="badge-copper" id="totalProfitBadge">कुल मुनाफ़ा: ₹ 0</span>
+              </div>
+              <div id="hisabRecordsList" class="cards-stack"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. DEPOT SHOWCASE, CONTRACTOR RESULTS & FAQ ACCORDION -->
+    <section id="sec-depot" class="slide-section cream-section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker" data-i18n="depotKicker">हमारा डिपो व मटेरियल</span>
+            <h2 class="section-title" data-i18n="depotTitle">जय माँ ट्रेडर्स — MR-12, सैटेलाइट जंक्शन डिपो</h2>
+          </div>
+          <button type="button" class="btn-listen" data-listen-text-key="depotListenSummary">🔊 <span data-i18n="btnListen">सुनें</span></button>
+        </div>
+
+        <div class="depot-showcase-card">
+          <div class="depot-img-wrap">
+            <img src="shop-bg.jpg" alt="जय माँ ट्रेडर्स — बिल्डिंग मटेरियल सप्लायर्स, इंदौर" class="depot-photo" />
+            <span class="depot-photo-badge">📍 MR-12, Indore</span>
+          </div>
+          <div class="depot-info">
+            <h3 id="depotShopTitle">जय माँ ट्रेडर्स (Building Material Suppliers)</h3>
+            <p id="depotDesc">
+              इंदौर में ईंट, नर्मदा रेत (रेत रिप), 10mm/20mm गिट्टी, मुरम और UltraTech, JK Super, Wonder सीमेंट की तुरंत व सही तौल सप्लाई।
+            </p>
+            <div class="materials-chips">
+              <span class="mat-chip">🧱 लाल ईंट / फ्लाई ऐश</span>
+              <span class="mat-chip">🏜️ नर्मदा रेत व रिप</span>
+              <span class="mat-chip">🪨 गिट्टी (10mm/20mm/40mm)</span>
+              <span class="mat-chip">🏗️ सीमेंट (UltraTech / JK / Wonder)</span>
+              <span class="mat-chip">🔩 TMT सरिया</span>
+              <span class="mat-chip">🚛 ट्रैक्टर-ट्रॉली व 12 चक्का</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Contractor Results -->
+        <div class="subsection-block">
+          <h3 class="sub-section-title" data-i18n="resultsTitle">ठेकेदार व बिल्डर्स के अनुभव</h3>
+          <div class="results-grid" id="contractorResultsGrid"></div>
+        </div>
+
+        <!-- FAQ Accordion -->
+        <div class="subsection-block">
+          <h3 class="sub-section-title" data-i18n="faqTitle">अक्सर पूछे जाने वाले सवाल (FAQ)</h3>
+          <div class="faq-list" id="faqAccordion"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- DARK FOOTER -->
+  <footer class="dark-footer" id="footer">
+    <div class="container footer-grid">
+      <div>
+        <h3 id="footerShopName">जय माँ ट्रेडर्स — VyaparVaani</h3>
+        <p id="footerAddress">C-30, Satellite Junction main road, पानी की टंकी के पास, MR-12, Indore</p>
+        <p class="footer-prop">प्रोप्राइटर: <strong id="footerProprietor">Arjun Singh Yadav</strong></p>
+      </div>
+      <div>
+        <h4 data-i18n="footerContact">सीधा संपर्क</h4>
+        <p>📞 <a href="tel:7694816333" id="footerPhone1">7694816333</a></p>
+        <p>📞 <a href="tel:9340225316" id="footerPhone2">9340225316</a></p>
+      </div>
+      <div>
+        <h4 data-i18n="footerSystem">सिस्टम व ऑफ़लाइन स्टेटस</h4>
+        <p>💾 डेटा: Browser localStorage (इंटरनेट के बिना भी चले)</p>
+        <p>🤖 AI Key: <span id="footerKeyStatus" class="key-pill">Key not set</span></p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>|| श्री गणेशाय नमः || • VyaparVaani © जय माँ ट्रेडर्स, इंदौर</span>
+    </div>
+  </footer>
+
+  <!-- MODAL 1: EXPLICIT PERMISSIONS PROMPT -->
+  <div id="permissionModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="permModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="permModalTitle" data-i18n="permModalTitle">🎤 माइक और 🔊 स्पीकर की अनुमति</h3>
+        <button type="button" class="modal-close" data-close-modal="permissionModal" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body">
+        <p data-i18n="permModalDesc">
+          बोलकर व्यापार चलाने और जवाब सुनने के लिए कृपया माइक्रोफ़ोन और स्पीकर की अनुमति दें। यदि अनुमति न मिले तो आप टाइप करके भी पूरा ऐप चला सकते हैं।
+        </p>
+        <div class="perm-status-grid">
+          <div class="perm-box">
+            <strong>🎤 माइक्रोफ़ोन (Voice Input)</strong>
+            <span id="modalMicStatusBadge" class="status-pill">जाँच बाकी</span>
+            <button type="button" id="modalAskMicBtn" class="btn-primary">माइक अनुमति दें</button>
+          </div>
+          <div class="perm-box">
+            <strong>🔊 स्पीकर (Voice Output)</strong>
+            <span id="modalSpeakerStatusBadge" class="status-pill">तैयार</span>
+            <button type="button" id="modalTestSpeakerBtn" class="btn-secondary">🔊 आवाज़ सुनकर जाँचें</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: SETH JI PIN (1234) MODAL -->
+  <div id="pinModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="pinModalTitle">
+    <div class="modal-card modal-sm">
+      <div class="modal-header">
+        <h3 id="pinModalTitle" data-i18n="pinModalTitle">🔐 सेठ जी लॉगिन (PIN दर्ज करें)</h3>
+        <button type="button" class="modal-close" data-close-modal="pinModal" aria-label="Close">✕</button>
+      </div>
+      <form id="pinUnlockForm" class="modal-body">
+        <p data-i18n="pinModalHelp">ऑर्डर और हिसाब सेक्शन खोलने के लिए सेठ जी पिन बोलें या लिखें (डिफ़ॉल्ट: 1234):</p>
+        <div class="input-with-mic">
+          <input type="password" id="pinInput" class="text-input" inputmode="numeric" maxlength="10" placeholder="पिन बोलें या लिखें (1234)" required />
+          <button type="button" class="mic-btn" data-mic-for="pinInput" aria-label="Speak PIN">🎤</button>
+        </div>
+        <p id="pinErrorMsg" class="error-text hidden"></p>
+        <div class="btn-row">
+          <button type="submit" class="btn-primary" data-i18n="btnUnlock">अनलॉक करें</button>
+          <button type="button" class="btn-listen" data-listen-target="pinModalTitle">🔊</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 3: BILL PREVIEW & PRINT MODAL -->
+  <div id="billModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="billModalHeading">
+    <div class="modal-card modal-lg">
+      <div class="modal-header no-print">
+        <h3 id="billModalHeading">🧾 पक्का बिल प्रीव्यू (जय माँ ट्रेडर्स)</h3>
+        <button type="button" class="modal-close" data-close-modal="billModal" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body">
+        <div id="printableBillSheet" class="bill-sheet">
+          <div class="bill-mantra">|| श्री गणेशाय नमः ||</div>
+          <div class="bill-shop-head">
+            <h2 id="billShopTitle">जय माँ ट्रेडर्स</h2>
+            <p id="billShopAddr">C-30, Satellite Junction main road, पानी की टंकी के पास, MR-12, Indore</p>
+            <p id="billShopMeta">प्रोप्राइटर: Arjun Singh Yadav | मो.: 7694816333, 9340225316</p>
+          </div>
+          <div class="bill-meta-grid">
+            <div><strong>बिल क्रमांक:</strong> <span id="billOutNo">JMT-101</span></div>
+            <div><strong>दिनांक:</strong> <span id="billOutDate"></span></div>
+            <div><strong>ग्राहक:</strong> <span id="billOutCust">-</span></div>
+            <div><strong>स्थान / साइट:</strong> <span id="billOutSite">-</span></div>
+          </div>
+          <table class="bill-table">
+            <thead>
+              <tr>
+                <th>क्र.</th>
+                <th>विवरण</th>
+                <th>मात्रा</th>
+                <th>दर</th>
+                <th>राशि (₹)</th>
+              </tr>
+            </thead>
+            <tbody id="billOutTbody"></tbody>
+          </table>
+          <div class="bill-totals-grid" id="billOutTotals"></div>
+          <div class="bill-sign-row">
+            <span>हस्ताक्षर (क्रेता)</span>
+            <strong class="bill-thanks">|| धन्यवाद ||</strong>
+            <span>हस्ताक्षर (विक्रेता)</span>
+          </div>
+        </div>
+
+        <div class="btn-row no-print" style="margin-top: 16px;">
+          <button type="button" id="listenPrintableBillBtn" class="btn-listen">🔊 बिल सुनें</button>
+          <button type="button" id="printBillBtn" class="btn-primary">🖨️ प्रिंट / PDF सेव करें</button>
+          <button type="button" id="downloadBillBtn" class="btn-secondary">⬇ बिल डाउनलोड करें</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 4: SETTINGS (⚙) MODAL -->
+  <div id="settingsModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="settingsModalTitle">
+    <div class="modal-card modal-lg">
+      <div class="modal-header">
+        <h3 id="settingsModalTitle" data-i18n="settingsTitle">⚙ सेटिंग्स — दुकान, भाषा, माइक व डेटा</h3>
+        <button type="button" class="modal-close" data-close-modal="settingsModal" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="settings-section">
+          <h4>🎤 आवाज़ व स्पीकर अनुमति</h4>
+          <div class="perm-status-grid">
+            <div class="perm-box">
+              <span>माइक स्टेटस: <strong id="settingsMicStatus">जाँच बाकी</strong></span>
+              <button type="button" id="settingsRequestMicBtn" class="btn-primary">🎤 माइक अनुमति जाँचें</button>
+            </div>
+            <div class="perm-box">
+              <span>स्पीकर टेस्ट: <strong id="settingsSpeakerStatus">तैयार</strong></span>
+              <button type="button" id="settingsTestSpeakerBtn" class="btn-secondary">🔊 स्पीकर टेस्ट करें</button>
+            </div>
+          </div>
+          <label class="checkbox-row">
+            <input type="checkbox" id="autoSpeakCheckbox" checked />
+            <span>हर नेविगेशन और उत्तर अपने आप बोलकर सुनाएँ (Auto-Speak)</span>
+          </label>
+          <p class="key-status-note">ऑप्शनल AI Key स्टेटस: <strong id="settingsKeyStatus">Key not set</strong> (ऐप बिना किसी API Key के 100% काम करता है)</p>
+        </div>
+
+        <form id="settingsShopForm" class="settings-section">
+          <h4>🏪 दुकान व पिन सेटिंग्स (बोलकर या लिखकर बदलें)</h4>
+          <div class="form-grid-2">
+            <div class="field-group">
+              <label for="setShopName">दुकान का नाम</label>
+              <div class="input-with-mic">
+                <input type="text" id="setShopName" class="text-input" />
+                <button type="button" class="mic-btn" data-mic-for="setShopName" aria-label="Dictate shop name">🎤</button>
+              </div>
+            </div>
+            <div class="field-group">
+              <label for="setProprietor">प्रोप्राइटर</label>
+              <div class="input-with-mic">
+                <input type="text" id="setProprietor" class="text-input" />
+                <button type="button" class="mic-btn" data-mic-for="setProprietor" aria-label="Dictate proprietor">🎤</button>
+              </div>
+            </div>
+            <div class="field-group">
+              <label for="setPhone1">फ़ोन नंबर 1</label>
+              <div class="input-with-mic">
+                <input type="text" id="setPhone1" class="text-input" />
+                <button type="button" class="mic-btn" data-mic-for="setPhone1" aria-label="Dictate phone 1">🎤</button>
+              </div>
+            </div>
+            <div class="field-group">
+              <label for="setPhone2">फ़ोन नंबर 2</label>
+              <div class="input-with-mic">
+                <input type="text" id="setPhone2" class="text-input" />
+                <button type="button" class="mic-btn" data-mic-for="setPhone2" aria-label="Dictate phone 2">🎤</button>
+              </div>
+            </div>
+          </div>
+          <div class="field-group">
+            <label for="setAddress">पता</label>
+            <div class="input-with-mic">
+              <input type="text" id="setAddress" class="text-input" />
+              <button type="button" class="mic-btn" data-mic-for="setAddress" aria-label="Dictate address">🎤</button>
+            </div>
+          </div>
+          <div class="form-grid-2">
+            <div class="field-group">
+              <label for="setOwnerPin">सेठ जी PIN (डिफ़ॉल्ट 1234)</label>
+              <div class="input-with-mic">
+                <input type="text" id="setOwnerPin" class="text-input" />
+                <button type="button" class="mic-btn" data-mic-for="setOwnerPin" aria-label="Dictate pin">🎤</button>
+              </div>
+            </div>
+            <div class="field-group">
+              <label for="setLangSelect">भाषा (Language)</label>
+              <select id="setLangSelect" class="text-input">
+                <option value="hi-IN">हिंदी (hi-IN)</option>
+                <option value="mr-IN">मराठी (mr-IN)</option>
+                <option value="te-IN">తెలుగు (te-IN)</option>
+                <option value="ta-IN">தமிழ் (ta-IN)</option>
+                <option value="gu-IN">ગુજરાતી (gu-IN)</option>
+                <option value="en-IN">English (en-IN)</option>
+              </select>
+            </div>
+          </div>
+          <div class="btn-row">
+            <button type="submit" class="btn-primary">💾 सेटिंग्स सेव करें</button>
+            <button type="button" id="resetDemoDataBtn" class="btn-danger">🔄 डेमो डेटा रीसेट करें (Reset Demo Data)</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toastBanner" class="toast-banner hidden" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
